@@ -1,0 +1,138 @@
+{
+  "semente": 786,
+  "salas": [
+    "geral",
+    "dev"
+  ],
+  "clientes": [
+    {
+      "id": "ana",
+      "salas": [
+        "geral",
+        "dev"
+      ]
+    },
+    {
+      "id": "bia",
+      "salas": [
+        "geral"
+      ]
+    },
+    {
+      "id": "caio",
+      "salas": [
+        "geral",
+        "dev"
+      ]
+    },
+    {
+      "id": "duda",
+      "salas": [
+        "dev"
+      ]
+    },
+    {
+      "id": "enzo",
+      "salas": [
+        "geral"
+      ]
+    }
+  ],
+  "politica": {
+    "backoff_base_ms": 500,
+    "backoff_max_ms": 4000,
+    "jitter_pct": 10,
+    "max_tentativas": 5,
+    "fila_max": 2,
+    "entregar_ao_reconectar": true,
+    "limiar_ausente_s": 6
+  },
+  "eventos": [
+    {
+      "t": 0,
+      "tipo": "conectar",
+      "cliente": "ana"
+    },
+    {
+      "t": 0,
+      "tipo": "conectar",
+      "cliente": "bia"
+    },
+    {
+      "t": 0,
+      "tipo": "conectar",
+      "cliente": "caio"
+    },
+    {
+      "t": 0,
+      "tipo": "conectar",
+      "cliente": "duda"
+    },
+    {
+      "t": 0,
+      "tipo": "conectar",
+      "cliente": "enzo"
+    },
+    {
+      "t": 1,
+      "tipo": "mensagem",
+      "de": "ana",
+      "sala": "geral",
+      "texto": "bom dia, câmbio"
+    },
+    {
+      "t": 2,
+      "tipo": "mensagem",
+      "de": "duda",
+      "sala": "dev",
+      "texto": "deploy às 10h, câmbio"
+    },
+    {
+      "t": 3,
+      "tipo": "queda",
+      "cliente": "bia",
+      "falhas": 2
+    },
+    {
+      "t": 3.5,
+      "tipo": "mensagem",
+      "de": "ana",
+      "sala": "geral",
+      "texto": "bia, tá aí?"
+    },
+    {
+      "t": 4,
+      "tipo": "mensagem",
+      "de": "enzo",
+      "sala": "geral",
+      "texto": "acho que a bia caiu"
+    },
+    {
+      "t": 4.5,
+      "tipo": "mensagem",
+      "de": "caio",
+      "sala": "geral",
+      "texto": "terceira chamada pra bia"
+    },
+    {
+      "t": 8,
+      "tipo": "presenca",
+      "cliente": "caio",
+      "estado": "ausente"
+    },
+    {
+      "t": 9,
+      "tipo": "mensagem",
+      "de": "ana",
+      "sala": "dev",
+      "texto": "revisem o PR, por favor"
+    },
+    {
+      "t": 12,
+      "tipo": "mensagem",
+      "de": "duda",
+      "para": "ana",
+      "texto": "fechado, câmbio final"
+    }
+  ]
+}
